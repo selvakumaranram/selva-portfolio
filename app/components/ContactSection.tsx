@@ -12,7 +12,7 @@ const contactLinks = [
   {
     label: "LinkedIn",
     value: "selvakumaran-ramachandran",
-    href: "https://linkedin.com/in/selvakumaran-ramachandran",
+    href: "https://www.linkedin.com/in/selvakumaran-ramachandran-b9a585b2",
     color: "violet",
   },
   {

@@ -75,7 +75,7 @@ export default function AboutSection() {
 
             <div className="flex gap-4 pt-2">
               <a
-                href="https://linkedin.com/in/selvakumaran-ramachandran"
+                href="https://www.linkedin.com/in/selvakumaran-ramachandran-b9a585b2"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-indigo-400 transition-colors text-sm"

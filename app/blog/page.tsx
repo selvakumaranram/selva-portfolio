@@ -83,7 +83,7 @@ export default function BlogPage() {
 
           <div className="mt-10 text-center">
             <a
-              href="https://linkedin.com/in/selvakumaran-ramachandran"
+              href="https://www.linkedin.com/in/selvakumaran-ramachandran-b9a585b2"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-gray-400 hover:text-indigo-400 transition-colors"
