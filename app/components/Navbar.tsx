@@ -1,22 +1,23 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#home", hash: "#home" },
+  { label: "About", href: "/#about", hash: "#about" },
+  { label: "Skills", href: "/#skills", hash: "#skills" },
+  { label: "Experience", href: "/#experience", hash: "#experience" },
+  { label: "Projects", href: "/#projects", hash: "#projects" },
+  { label: "Expertise", href: "/#expertise", hash: "#expertise" },
+  { label: "Contact", href: "/#contact", hash: "#contact" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [active, setActive] = useState("#home");
+  const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -26,7 +27,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const sections = navLinks
-      .map((l) => document.querySelector(l.href))
+      .map((l) => document.querySelector(l.hash))
       .filter((el): el is Element => el !== null);
     const observer = new IntersectionObserver(
       (entries) => {
@@ -55,39 +56,39 @@ export default function Navbar() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <a href="#home" className="flex items-center gap-2">
+          <Link href="/#home" className="flex items-center gap-2">
             <span className="text-xl font-bold text-gradient">SK</span>
             <span className="hidden sm:inline text-sm text-gray-300">
               · Full Stack Engineer
             </span>
-          </a>
+          </Link>
 
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className={`relative px-3 py-2 text-sm transition-colors ${
-                  active === link.href
+                  active === link.hash
                     ? "text-indigo-400"
                     : "text-gray-400 hover:text-gray-200"
                 }`}
               >
                 {link.label}
-                {active === link.href && (
+                {active === link.hash && (
                   <motion.span
                     layoutId="navIndicator"
                     className="absolute left-3 right-3 -bottom-px h-px bg-indigo-400"
                   />
                 )}
-              </a>
+              </Link>
             ))}
-            <span className="relative px-3 py-2 text-sm text-gray-600 cursor-not-allowed">
+            <Link
+              href="/blog"
+              className="px-3 py-2 text-sm text-gray-400 hover:text-gray-200 transition-colors"
+            >
               Blog
-              <span className="ml-1.5 text-[10px] align-middle bg-gray-800 text-gray-400 px-1.5 py-0.5 rounded-full">
-                Soon
-              </span>
-            </span>
+            </Link>
           </div>
 
           <div className="flex items-center gap-3">
@@ -132,19 +133,26 @@ export default function Navbar() {
           >
             <div className="px-4 py-4 flex flex-col gap-1">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
                   className={`px-3 py-2 text-sm rounded-lg ${
-                    active === link.href
+                    active === link.hash
                       ? "text-indigo-400 bg-gray-900/60"
                       : "text-gray-400"
                   }`}
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
+              <Link
+                href="/blog"
+                onClick={() => setMobileOpen(false)}
+                className="px-3 py-2 text-sm rounded-lg text-gray-400"
+              >
+                Blog
+              </Link>
               <a
                 href="/SK_JAVA_DEVELOPER.pdf"
                 download

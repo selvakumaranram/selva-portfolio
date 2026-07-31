@@ -91,6 +91,22 @@ const projects: Project[] = [
     ],
     tech: ["React.js", "Camunda", "REST API"],
   },
+  {
+    name: "AI Pulse",
+    summary: "Automated AI news aggregator that fetches, dedupes, and ranks stories with an LLM pipeline.",
+    status: "In Progress",
+    color: "pink",
+    challenge:
+      "AI news moves too fast to track by hand — relevant stories are scattered across RSS feeds, Hacker News, GitHub trending, and arXiv, with no single ranked view of what actually matters.",
+    solution:
+      "Built a Python pipeline (RSS, Hacker News, GitHub Trending) that dedupes stories, summarizes each in original wording with an LLM, and scores importance — publishing to a Next.js/Postgres site with a ranked \"Essential\" view and a chronological \"Latest\" feed, refreshed every 6 hours via GitHub Actions cron.",
+    impact: [
+      "Zero-cost infrastructure — Supabase Postgres and Vercel free tiers, pennies/day in LLM calls",
+      "Every summary links back to its source — no republishing, SEO-safe by design",
+      "Phase 4 distribution agents (LinkedIn/Instagram/YouTube drafts) planned with human review before posting",
+    ],
+    tech: ["Python", "Claude API", "Next.js", "Supabase Postgres", "GitHub Actions"],
+  },
 ];
 
 const colorMap: Record<
@@ -102,6 +118,7 @@ const colorMap: Record<
   cyan: { dot: "bg-cyan-500", text: "text-cyan-400", border: "border-cyan-500/40", bg: "bg-cyan-500/5" },
   emerald: { dot: "bg-emerald-500", text: "text-emerald-400", border: "border-emerald-500/40", bg: "bg-emerald-500/5" },
   amber: { dot: "bg-amber-500", text: "text-amber-400", border: "border-amber-500/40", bg: "bg-amber-500/5" },
+  pink: { dot: "bg-pink-500", text: "text-pink-400", border: "border-pink-500/40", bg: "bg-pink-500/5" },
 };
 
 export default function ProjectsSection() {
