@@ -13,8 +13,8 @@ animations, populated entirely with real resume and project data.
 - **Hero** — animated intro with live stats (years of experience, companies, impact metrics)
 - **About** — career story, core strengths, and a career timeline
 - **Skills** — five tabbed categories (Backend, Frontend, Cloud & DevOps, Databases, AI & GenAI) with animated proficiency bars
-- **Experience** — accordion timeline across Incedo Inc., Tata Consultancy Services, and OASYS Cybernetics
-- **Projects** — six expandable case studies (Challenge → Solution → Impact), including Workflow-Mailer, API-AUTH 2.0, and AI Pulse
+- **Experience** — accordion timeline across EPAM Systems, Incedo Inc., Tata Consultancy Services, and OASYS Cybernetics
+- **Projects** — expandable case studies (Challenge → Solution → Impact), including Workflow-Mailer, API-AUTH 2.0, AI Pulse, and QuantDesk, each linking out to its GitHub repo where public
 - **Expertise** — six core competency areas with supporting detail
 - **Contact** — direct links (Email, LinkedIn, GitHub, Scaler) plus a resume download
 - **Writing** (`/blog`) — links out to published LinkedIn articles instead of a full custom blog engine

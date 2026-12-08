@@ -1,6 +1,10 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
+import HeroAvatar from "./HeroAvatar";
+
+const HeroScene = dynamic(() => import("./three/HeroScene"), { ssr: false });
 
 const techBadges = [
   "Java",
@@ -17,7 +21,7 @@ const stats = [
   { value: "6+", label: "Years Experience" },
   { value: "5+", label: "Years Java" },
   { value: "70%", label: "Efficiency Gains" },
-  { value: "3", label: "Companies" },
+  { value: "4", label: "Companies" },
 ];
 
 const container = {
@@ -55,14 +59,25 @@ export default function HeroSection() {
             backgroundSize: "60px 60px",
           }}
         />
+        <motion.div
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 0.75, scale: 1 }}
+          transition={{ duration: 1.6, ease: "easeOut" }}
+          className="absolute inset-0"
+        >
+          <HeroScene />
+        </motion.div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(3,7,18,0.55)_0%,rgba(3,7,18,0.2)_45%,transparent_70%)] pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#030712] to-transparent pointer-events-none" />
       </div>
 
       <motion.div
         variants={container}
         initial="hidden"
         animate="show"
-        className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center"
+        className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-28 lg:py-32 grid lg:grid-cols-[1.25fr_1fr] gap-12 lg:gap-8 items-center"
       >
+        <div className="text-center lg:text-left order-2 lg:order-1">
         <motion.div
           variants={item}
           className="inline-flex items-center gap-2 bg-gray-900/60 border border-gray-800/60 rounded-full px-4 py-1.5 mb-8"
@@ -91,7 +106,7 @@ export default function HeroSection() {
 
         <motion.div
           variants={item}
-          className="mt-8 flex flex-wrap justify-center gap-2 max-w-2xl mx-auto"
+          className="mt-8 flex flex-wrap justify-center lg:justify-start gap-2 max-w-2xl mx-auto lg:mx-0"
         >
           {techBadges.map((tech) => (
             <span
@@ -103,7 +118,7 @@ export default function HeroSection() {
           ))}
         </motion.div>
 
-        <motion.div variants={item} className="mt-10 flex flex-wrap justify-center gap-4">
+        <motion.div variants={item} className="mt-10 flex flex-wrap justify-center lg:justify-start gap-4">
           <a
             href="#contact"
             className="px-6 py-3 rounded-full text-white font-medium"
@@ -128,7 +143,7 @@ export default function HeroSection() {
 
         <motion.div
           variants={item}
-          className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-8 max-w-2xl mx-auto"
+          className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-8 max-w-2xl mx-auto lg:mx-0"
         >
           {stats.map((stat) => (
             <div key={stat.label}>
@@ -139,6 +154,11 @@ export default function HeroSection() {
             </div>
           ))}
         </motion.div>
+        </div>
+
+        <div className="order-1 lg:order-2">
+          <HeroAvatar />
+        </div>
       </motion.div>
 
       <motion.div

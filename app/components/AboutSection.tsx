@@ -29,7 +29,8 @@ const timeline = [
   { year: "2019", event: "Started career as a JavaScript/Node API Developer at OASYS Cybernetics" },
   { year: "2020", event: "Joined Tata Consultancy Services as a Java Full Stack Developer" },
   { year: "2025", event: "Joined Incedo Inc. as a Senior Software Developer" },
-  { year: "Now", event: "Leading microservices, event-driven, and AI-assisted development" },
+  { year: "2026", event: "Joined EPAM Systems as a Senior Software Developer" },
+  { year: "Now", event: "Building batch and frontend systems on a wealth management platform, with agentic AI in the workflow" },
 ];
 
 export default function AboutSection() {
@@ -62,11 +63,14 @@ export default function AboutSection() {
               the Redis caching layer that cut API latency by 40%.
             </p>
             <p>
-              Today, as a{" "}
-              <span className="text-indigo-300">Senior Software Developer at Incedo Inc.</span>, I
-              build event-driven workflow systems on Azure, centralized authentication with
-              Spring Security and Entra ID, and JSON-driven dynamic forms in React — while
-              mentoring engineers and pushing AI-assisted development practices across the team.
+              I followed that with a stint at{" "}
+              <span className="text-indigo-300">Incedo Inc.</span>, building event-driven
+              workflow systems on Azure, centralized authentication with Spring Security and
+              Entra ID, and JSON-driven dynamic forms in React. Today, as a{" "}
+              <span className="text-rose-300">Senior Software Developer at EPAM Systems</span>, I
+              work on a wealth management platform — Java batch applications on an in-house
+              framework and a Thymeleaf-based frontend, shipped through Jenkins and Helm — while
+              applying agentic AI practices picked up during onboarding.
             </p>
             <p>
               I care about systems that stay fast and reliable under real load, and about writing

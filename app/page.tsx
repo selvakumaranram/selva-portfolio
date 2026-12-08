@@ -5,6 +5,7 @@ import SkillsSection from "./components/SkillsSection";
 import ExperienceSection from "./components/ExperienceSection";
 import ProjectsSection from "./components/ProjectsSection";
 import ExpertiseSection from "./components/ExpertiseSection";
+import YouTubeSection from "./components/YouTubeSection";
 import ContactSection from "./components/ContactSection";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
       <ExperienceSection />
       <ProjectsSection />
       <ExpertiseSection />
+      <YouTubeSection />
       <ContactSection />
     </main>
   );

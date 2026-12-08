@@ -11,8 +11,29 @@ const navLinks = [
   { label: "Experience", href: "/#experience", hash: "#experience" },
   { label: "Projects", href: "/#projects", hash: "#projects" },
   { label: "Expertise", href: "/#expertise", hash: "#expertise" },
+  { label: "YouTube", href: "/#youtube", hash: "#youtube" },
   { label: "Contact", href: "/#contact", hash: "#contact" },
 ];
+
+/** Fast scroll to a section (~350ms) instead of the browser's slow smooth scroll. */
+function scrollToHash(hash: string) {
+  const el = document.querySelector(hash);
+  if (!el) return false;
+  const start = window.scrollY;
+  const target = el.getBoundingClientRect().top + start - 72;
+  const distance = target - start;
+  const duration = Math.min(450, 200 + Math.abs(distance) / 20);
+  const t0 = performance.now();
+  const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+  const step = (now: number) => {
+    const p = Math.min(1, (now - t0) / duration);
+    window.scrollTo(0, start + distance * ease(p));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  history.replaceState(null, "", hash);
+  return true;
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -68,6 +89,12 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={(e) => {
+                  if (scrollToHash(link.hash)) {
+                    e.preventDefault();
+                    setActive(link.hash);
+                  }
+                }}
                 className={`relative px-3 py-2 text-sm transition-colors ${
                   active === link.hash
                     ? "text-indigo-400"
@@ -136,7 +163,13 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => {
+                    setMobileOpen(false);
+                    if (scrollToHash(link.hash)) {
+                      e.preventDefault();
+                      setActive(link.hash);
+                    }
+                  }}
                   className={`px-3 py-2 text-sm rounded-lg ${
                     active === link.hash
                       ? "text-indigo-400 bg-gray-900/60"

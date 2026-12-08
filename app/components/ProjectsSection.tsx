@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import TiltCard from "./TiltCard";
 
 type Project = {
   name: string;
@@ -12,6 +13,7 @@ type Project = {
   solution: string;
   impact: string[];
   tech: string[];
+  link?: string;
 };
 
 const projects: Project[] = [
@@ -106,6 +108,24 @@ const projects: Project[] = [
       "Phase 4 distribution agents (LinkedIn/Instagram/YouTube drafts) planned with human review before posting",
     ],
     tech: ["Python", "Claude API", "Next.js", "Supabase Postgres", "GitHub Actions"],
+    link: "https://github.com/selvakumaranram/AI-blog",
+  },
+  {
+    name: "QuantDesk",
+    summary: "Research-first trading system that ranks watchlists by momentum, sentiment, and risk-aware sizing.",
+    status: "In Progress",
+    color: "sky",
+    challenge:
+      "Most retail trading strategies chase signals without research discipline, sizing risk poorly and rarely beating a simple buy-and-hold baseline.",
+    solution:
+      "Built a Python research engine for Indian equities, US stocks, and crypto that ranks watchlists by combining price momentum, news sentiment scoring, and capital-aware position sizing — capped at 60% capital deployed and 20% per position, long ideas only.",
+    impact: [
+      "Phase 1 research & recommendation engine complete, with console and HTML dashboard outputs",
+      "Risk guardrails (capital and position caps) built in from day one rather than bolted on later",
+      "Phase 2 roadmap (backtesting, paper trading, execution via Kite Connect) scoped before any live capital is deployed",
+    ],
+    tech: ["Python", "yfinance", "Kite Connect", "VADER", "VectorBT"],
+    link: "https://github.com/selvakumaranram/ai-trader",
   },
 ];
 
@@ -119,6 +139,7 @@ const colorMap: Record<
   emerald: { dot: "bg-emerald-500", text: "text-emerald-400", border: "border-emerald-500/40", bg: "bg-emerald-500/5" },
   amber: { dot: "bg-amber-500", text: "text-amber-400", border: "border-amber-500/40", bg: "bg-amber-500/5" },
   pink: { dot: "bg-pink-500", text: "text-pink-400", border: "border-pink-500/40", bg: "bg-pink-500/5" },
+  sky: { dot: "bg-sky-500", text: "text-sky-400", border: "border-sky-500/40", bg: "bg-sky-500/5" },
 };
 
 export default function ProjectsSection() {
@@ -142,14 +163,18 @@ export default function ProjectsSection() {
             const colors = colorMap[p.color];
             const isSelected = selected === p.name;
             return (
-              <motion.button
+              <motion.div
                 key={p.name}
-                onClick={() => setSelected(isSelected ? null : p.name)}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 30, rotateX: 20 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className={`text-left rounded-xl p-6 border transition-colors ${
+                transition={{ duration: 0.6 }}
+                style={{ transformPerspective: 1000 }}
+              >
+              <TiltCard max={8} className="rounded-xl">
+              <button
+                onClick={() => setSelected(isSelected ? null : p.name)}
+                className={`w-full h-full text-left rounded-xl p-6 border transition-colors ${
                   isSelected
                     ? `${colors.border} ${colors.bg}`
                     : "border-gray-800/60 bg-gray-900/60 hover:border-gray-700"
@@ -169,7 +194,9 @@ export default function ProjectsSection() {
                 </div>
                 <h3 className="text-white font-semibold mb-1.5">{p.name}</h3>
                 <p className="text-sm text-gray-500">{p.summary}</p>
-              </motion.button>
+              </button>
+              </TiltCard>
+              </motion.div>
             );
           })}
         </div>
@@ -181,7 +208,19 @@ export default function ProjectsSection() {
             transition={{ duration: 0.4 }}
             className={`rounded-xl border p-8 bg-gray-900/60 ${colorMap[selectedProject.color].border}`}
           >
-            <h3 className="text-xl font-semibold text-white mb-6">{selectedProject.name}</h3>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-xl font-semibold text-white">{selectedProject.name}</h3>
+              {selectedProject.link && (
+                <a
+                  href={selectedProject.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`text-sm ${colorMap[selectedProject.color].text} hover:underline`}
+                >
+                  View on GitHub ↗
+                </a>
+              )}
+            </div>
             <div className="grid sm:grid-cols-3 gap-6 mb-6">
               <div>
                 <p

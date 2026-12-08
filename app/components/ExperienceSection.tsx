@@ -15,11 +15,25 @@ type Job = {
 
 const jobs: Job[] = [
   {
+    company: "EPAM Systems",
+    role: "Senior Software Developer",
+    period: "May 2026 - Present",
+    color: "rose",
+    current: true,
+    responsibilities: [
+      "Onboarded onto a wealth management platform for a global financial services client, working across backend batch and frontend systems",
+      "Completed onboarding training on agentic AI and generative AI workflows",
+      "Developing and maintaining Java batch applications on an in-house proprietary batch processing framework",
+      "Contributing to a Thymeleaf-based frontend JavaScript application",
+      "Building and maintaining CI/CD pipelines with Jenkins, deploying via Helm charts",
+    ],
+    tech: ["Java", "Batch Processing", "Thymeleaf", "JavaScript", "Jenkins", "Helm", "Agentic AI"],
+  },
+  {
     company: "Incedo Inc.",
     role: "Senior Software Developer",
-    period: "Jan 2025 - Present",
+    period: "Jan 2025 - May 2026",
     color: "indigo",
-    current: true,
     responsibilities: [
       "Workflow-Mailer — secure webhook + Azure Event Grid async workflow with event persistence and retry handling, cutting manual effort ~70%",
       "API-AUTH 2.0 — centralized authentication and authorization using Spring Security and Azure AD / Entra ID with RBAC",
@@ -40,10 +54,8 @@ const jobs: Job[] = [
     responsibilities: [
       "Designed scalable Spring Boot microservices for carrier integration, order synchronization, and shipment tracking",
       "Built RESTful APIs with Spring WebFlux for high performance, low-latency service communication",
-      "Implemented event-driven architecture with Apache Kafka for real-time, decoupled processing",
-      "Cut database and API response times ~30% through query and indexing optimization",
-      "Reduced API response time 40% using Redis caching for frequently accessed data",
-      "Implemented Retry and Circuit Breaker resilience patterns to improve reliability under failure",
+      "Implemented event-driven architecture with Apache Kafka, plus Retry/Circuit Breaker patterns for reliability under failure",
+      "Cut database and API response times ~30% through query/indexing optimization, and a further 40% on hot paths with Redis caching",
       "Built React.js UI components and led frontend performance optimization",
       "Cut production defects ~60% by introducing JUnit and Mockito unit testing frameworks",
       "Built CI/CD pipelines with GitHub Actions, deploying containerized apps via Docker and Kubernetes",
@@ -65,6 +77,7 @@ const jobs: Job[] = [
 ];
 
 const colorMap: Record<string, { dot: string; text: string; border: string }> = {
+  rose: { dot: "bg-rose-500", text: "text-rose-400", border: "border-rose-500/30" },
   indigo: { dot: "bg-indigo-500", text: "text-indigo-400", border: "border-indigo-500/30" },
   violet: { dot: "bg-violet-500", text: "text-violet-400", border: "border-violet-500/30" },
   cyan: { dot: "bg-cyan-500", text: "text-cyan-400", border: "border-cyan-500/30" },

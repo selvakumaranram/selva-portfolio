@@ -39,6 +39,8 @@ const categories: Category[] = [
       { name: "Docker", level: 80 },
       { name: "Kubernetes", level: 70 },
       { name: "GitHub Actions", level: 80 },
+      { name: "Jenkins", level: 75 },
+      { name: "Helm", level: 70 },
       { name: "Apache Kafka", level: 80 },
     ],
   },
@@ -58,6 +60,7 @@ const categories: Category[] = [
     color: "pink",
     skills: [
       { name: "Prompt Engineering", level: 85 },
+      { name: "Agentic AI Development", level: 75 },
       { name: "Cursor IDE", level: 85 },
       { name: "Claude AI", level: 85 },
       { name: "GitHub Copilot", level: 80 },

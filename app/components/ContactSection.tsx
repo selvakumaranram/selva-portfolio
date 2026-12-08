@@ -22,6 +22,18 @@ const contactLinks = [
     color: "cyan",
   },
   {
+    label: "YouTube",
+    value: "Motivation and Discipline Hub",
+    href: "https://www.youtube.com/@motivation-discipline-hub",
+    color: "rose",
+  },
+  {
+    label: "YouTube",
+    value: "Life of an Engineer",
+    href: "https://www.youtube.com/channel/UCKHINND9Go0_Xwn7R3eU1GQ",
+    color: "rose",
+  },
+  {
     label: "Scaler",
     value: "Academy Profile",
     href: "https://scaler.com/academy/profile",
@@ -34,6 +46,7 @@ const colorMap: Record<string, string> = {
   violet: "hover:border-violet-500/40 hover:text-violet-400",
   cyan: "hover:border-cyan-500/40 hover:text-cyan-400",
   emerald: "hover:border-emerald-500/40 hover:text-emerald-400",
+  rose: "hover:border-rose-500/40 hover:text-rose-400",
 };
 
 export default function ContactSection() {
@@ -55,7 +68,7 @@ export default function ContactSection() {
         <div className="grid sm:grid-cols-2 gap-4 mb-8">
           {contactLinks.map((link, i) => (
             <motion.a
-              key={link.label}
+              key={link.href}
               href={link.href}
               target={link.href.startsWith("http") ? "_blank" : undefined}
               rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
